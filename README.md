@@ -10,16 +10,31 @@ Based in London. Financial mathematics background.
 
 ## Builds
 
-Five repositories, each written to close a specific gap on the AI engineering and platform
-roles I apply for. All have CI; three run end to end from a clone.
+Seven repositories, each written to close a specific gap on the AI engineering, platform,
+business analysis and AI adoption roles I apply for. All have CI. Five run from a clone with
+no cloud account. All data in them is synthetic.
+
+### AI engineering
 
 | Repository | What it is |
 |---|---|
-| [kyc-compliance-agent-langgraph](https://github.com/Fzinoo1/kyc-compliance-agent-langgraph) | A LangGraph agent that researches a KYC case with tools, scores risk with deterministic rules (the model never sets the rating), drafts the memo, and pauses for human approval with state checkpointed to SQLite. 22 tests. |
-| [rag-eval-service](https://github.com/Fzinoo1/rag-eval-service) | Hybrid retrieval (Chroma + BM25, reciprocal rank fusion) over UK renting guidance behind FastAPI, with an evaluation harness that scores retrieval, correctness, faithfulness and abstention. Claude vs an extractive baseline, numbers in the README. |
-| [llm-gateway](https://github.com/Fzinoo1/llm-gateway) | A model gateway: apps ask for a tier, the gateway routes between Claude and OpenAI, falls back on failure behind a circuit breaker, prices every call from config, enforces per-key daily budgets and exports Prometheus metrics. Containerised; CI deploys it to a kind cluster. |
+| [kyc-compliance-agent-langgraph](https://github.com/Fzinoo1/kyc-compliance-agent-langgraph) | A LangGraph agent that researches a KYC case with tools, scores risk with deterministic rules (the model never sets the rating), drafts the memo, and pauses for human approval with state checkpointed to SQLite. Comes with an evaluation suite: 16 golden cases scored on decision accuracy, tool-call recall and precision, mandatory human review and memo faithfulness, per-run traces, and a CI gate that fails on any regression. 35 tests. |
+| [rag-eval-service](https://github.com/Fzinoo1/rag-eval-service) | Hybrid retrieval (Chroma + BM25, reciprocal rank fusion) over UK renting guidance behind FastAPI, with an evaluation harness that scores retrieval, correctness, faithfulness and abstention. Versioned prompts, input and output guardrails, a 24-case adversarial set and a regression gate in CI. Also an MCP server, so Claude can use the service as tools, and a Claude Code setup (project rules, a pre-commit test hook, an eval skill). 43 tests. |
+| [llm-gateway](https://github.com/Fzinoo1/llm-gateway) | A model gateway: apps ask for a tier, the gateway routes between Claude and OpenAI, falls back on failure behind a circuit breaker, prices every call from config and enforces per-key daily budgets. A shared Postgres ledger keeps one budget across replicas; Redis handles rate limits, an opt-in response cache and a job queue with separate workers. CI tests against real Postgres and Redis, runs the Compose stack and deploys to a kind cluster. |
+
+### Microsoft platform
+
+| Repository | What it is |
+|---|---|
 | [azure-ai-foundry-starter](https://github.com/Fzinoo1/azure-ai-foundry-starter) | Microsoft Foundry provisioned with Bicep (resource, project, model deployment, RBAC), deployed through GitHub Actions with OIDC, what-if on pull requests and an approval gate on main, plus a File Search agent on azure-ai-projects. |
 | [power-platform-alm-starter](https://github.com/Fzinoo1/power-platform-alm-starter) | A Dataverse request-and-approval app (Canvas and Model-driven) with proper ALM: solution unpacked to source, managed builds, solution checker, dev to test to prod through GitHub Actions with a human approval before production. |
+
+### Analysis and adoption
+
+| Repository | What it is |
+|---|---|
+| [client-reporting-ba-case-study](https://github.com/Fzinoo1/client-reporting-ba-case-study) | A business analysis case study for a quarterly client reporting change at a wealth manager: problem statement, as-is and to-be process maps, client journey map, requirements, user stories with acceptance criteria, UAT plan, impact and dependency analysis, and a traceability matrix. Five SQL data-quality checks block a release on stale prices or missing data, and a review of the code against the requirements records five findings. |
+| [ai-adoption-measurement](https://github.com/Fzinoo1/ai-adoption-measurement) | A framework for measuring whether an AI rollout is working, with every measure as tested SQL: adoption funnel, retention, champion reach, a training comparison against a comparison group, and time saved as a range. A worked example on a 16-week synthetic rollout and a dashboard built from the results. |
 
 ## Elsewhere
 
