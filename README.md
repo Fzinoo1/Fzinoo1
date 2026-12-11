@@ -10,8 +10,8 @@ Based in London. Financial mathematics background.
 
 ## Builds
 
-Seven repositories, each written to close a specific gap on the AI engineering, platform,
-business analysis and AI adoption roles I apply for. All have CI. Five run from a clone with
+Eight repositories, each written to close a specific gap on the AI engineering, platform,
+business analysis, AI adoption and AI governance roles I apply for. All have CI. Six run from a clone with
 no cloud account. All data in them is synthetic.
 
 ### AI engineering
@@ -35,6 +35,7 @@ no cloud account. All data in them is synthetic.
 |---|---|
 | [client-reporting-ba-case-study](https://github.com/Fzinoo1/client-reporting-ba-case-study) | A business analysis case study for a quarterly client reporting change at a wealth manager: problem statement, as-is and to-be process maps, client journey map, requirements, user stories with acceptance criteria, UAT plan, impact and dependency analysis, and a traceability matrix. Five SQL data-quality checks block a release on stale prices or missing data, and a review of the code against the requirements records five findings. |
 | [ai-adoption-measurement](https://github.com/Fzinoo1/ai-adoption-measurement) | A framework for measuring whether an AI rollout is working, with every measure as tested SQL: adoption funnel, retention, champion reach, a training comparison against a comparison group, and time saved as a range. A worked example on a 16-week synthetic rollout and a [live dashboard](https://fzinoo1.github.io/ai-adoption-measurement/) built from the results. |
+| [ai-governance-pack](https://github.com/Fzinoo1/ai-governance-pack) | An operating model for deciding which AI use cases to build and what must be true before each goes live: an intake form, scoring rules written as tested code, 18 controls across three risk tiers, a data protection screen and decision rights. Worked example with nine use cases and a risk register at a fictional wealth manager. |
 
 ## Elsewhere
 
